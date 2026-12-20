@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LogStream 50K - Virtualized Terminal</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="generator.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>LogStream <span>50K</span></h1>
+      <p>Zero-jank virtualized log terminal</p>
+    </div>
+    <div class="stats" aria-label="Live statistics">
+      <div class="stat"><span>Total Logs</span><strong id="totalLogs">0</strong></div>
+      <div class="stat"><span>Filtered Count</span><strong id="filteredCount">0</strong></div>
+      <div class="stat"><span>Active DOM Nodes</span><strong id="domNodes">0</strong></div>
+      <div class="stat"><span>Stream</span><strong id="streamStatus">Live</strong></div>
+      <div class="stat spark-stat">
+        <span>Error Rate</span>
+        <canvas id="sparkline" width="180" height="42"></canvas>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="controls" aria-label="Log controls">
+      <div class="level-filters" id="levelFilters">
+        <button type="button" class="level-btn active" data-level="INFO">INFO</button>
+        <button type="button" class="level-btn active" data-level="WARN">WARN</button>
+        <button type="button" class="level-btn active" data-level="ERROR">ERROR</button>
+        <button type="button" class="level-btn active" data-level="DEBUG">DEBUG</button>
+      </div>
+
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="Search keyword, e.g. timeout">
+        <label class="regex-toggle">
+          <input type="checkbox" id="regexToggle"> Regex
+        </label>
+        <button type="button" id="prevMatchBtn">Previous Match</button>
+        <button type="button" id="nextMatchBtn">Next Match</button>
+        <span id="matchCount">0 matches</span>
+      </div>
+
+      <button type="button" id="pauseBtn" class="primary">Pause Stream</button>
+    </section>
+    <p id="searchError" class="search-error" aria-live="polite"></p>
+
+    <section class="terminal-wrap">
+      <div id="viewport" class="viewport" aria-label="Log terminal">
+        <div id="spacer" class="spacer">
+          <div id="rows" class="rows"></div>
+        </div>
+        <p id="emptyState" class="empty-state" hidden>No logs match the current filter.</p>
+      </div>
+      <button type="button" id="jumpLatestBtn" class="jump-latest" hidden>Jump to Latest</button>
+    </section>
+
+    <p class="hint">Scroll up to pause auto-scroll. Use search with Next / Previous Match to jump
+       through 50,000+ logs while the DOM stays capped at 60 rows.</p>
+  </main>
+</body>
+</html>
